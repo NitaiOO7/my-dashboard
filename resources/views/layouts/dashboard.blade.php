@@ -39,6 +39,7 @@
                         ['Education', route('modules.resume.index').'#education', 'graduation-cap'],
                         ['Social Links', route('modules.linkedin.index').'#social-links', 'share-2'],
                         ['Live Cricket', route('modules.cricket.index'), 'radio'],
+                        ['Live Football', route('modules.football.index'), 'circle-dot'],
                         ['Analytics', route('modules.analytics.index'), 'chart-no-axes-combined'],
                         ['Settings', route('modules.settings.index'), 'settings'],
                     ];

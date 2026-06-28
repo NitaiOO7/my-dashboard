@@ -35,4 +35,21 @@ return [
         ],
     ],
 
+    'telegram' => [
+        'bot_token' => env('TELEGRAM_BOT_TOKEN'),
+    ],
+
+    'cricket' => [
+        'key' => env('CRICKET_API_KEY'),
+        'current_matches_url' => env('CRICKET_CURRENT_MATCHES_URL', 'https://api.cricapi.com/v1/currentMatches'),
+        'series_info_url' => env('CRICKET_SERIES_INFO_URL', 'https://api.cricapi.com/v1/series_info'),
+        'series_id' => env('CRICKET_SERIES_ID'),
+    ],
+
+    'football' => [
+        'key' => env('FOOTBALL_API_KEY'),
+        'base_url' => env('FOOTBALL_API_BASE_URL', 'https://api.football-data.org/v4'),
+        'competition' => env('FOOTBALL_COMPETITION', 'PL'),
+    ],
+
 ];

@@ -2,56 +2,49 @@
 
 namespace Modules\CricketModule\Services;
 
-use Illuminate\Support\Facades\Http;
+use App\Exceptions\SportsApiException;
+use App\Services\CricketService;
+use Illuminate\Support\Collection;
 
 class CricketScoreService
 {
-    private const SERIES_INFO_ENDPOINT = 'https://api.cricapi.com/v1/series_info?apikey=c306fd8d-0746-40e6-83db-10b4d6911b23&id=87c62aac-bc3c-4738-ab93-19da0690488f';
+    public function __construct(private readonly CricketService $cricket)
+    {
+    }
 
     public function data(): array
     {
-        $series = $this->seriesInfo();
-
-        return [
-            'title' => 'Live Cricket',
-            'endpoint' => self::SERIES_INFO_ENDPOINT,
-            'series' => $series,
-        ];
-    }
-
-    private function seriesInfo(): array
-    {
         try {
-            $payload = Http::timeout(10)->acceptJson()->get(self::SERIES_INFO_ENDPOINT)->json();
-            $data = $payload['data'] ?? [];
-            $info = $data['info'] ?? $data;
-            $matches = collect($data['matchList'] ?? $data['matches'] ?? [])->take(12)->values();
+            $matches = $this->cricket->currentMatches();
 
             return [
-                'name' => $info['name'] ?? $info['series'] ?? 'Cricket Series',
-                'status' => $payload['status'] ?? 'live',
-                'start_date' => $info['startdate'] ?? $info['startDate'] ?? null,
-                'end_date' => $info['enddate'] ?? $info['endDate'] ?? null,
-                'matches_count' => $info['matches'] ?? $matches->count(),
-                'odi' => $info['odi'] ?? null,
-                't20' => $info['t20'] ?? null,
-                'test' => $info['test'] ?? null,
-                'matches' => $matches->all(),
-                'message' => $payload['reason'] ?? null,
+                'title' => 'Live Cricket',
+                'endpoint' => config('services.cricket.current_matches_url'),
+                'matches' => $matches,
+                'summary' => $this->summary($matches),
+                'message' => 'Showing all cricket matches returned by CricAPI currentMatches.',
+                'error' => null,
             ];
-        } catch (\Throwable $exception) {
+        } catch (SportsApiException $exception) {
             return [
-                'name' => 'Cricket Series',
-                'status' => 'offline',
-                'start_date' => null,
-                'end_date' => null,
-                'matches_count' => 0,
-                'odi' => null,
-                't20' => null,
-                'test' => null,
-                'matches' => [],
-                'message' => 'CricAPI data could not be loaded right now.',
+                'title' => 'Live Cricket',
+                'endpoint' => config('services.cricket.current_matches_url'),
+                'matches' => collect(),
+                'summary' => $this->summary(collect()),
+                'message' => $exception->userMessage(),
+                'error' => $exception->getMessage(),
             ];
         }
+    }
+
+    private function summary(Collection $matches): array
+    {
+        return [
+            'total' => $matches->count(),
+            'live' => $matches->where('status', 'live')->count(),
+            'upcoming' => $matches->where('status', 'upcoming')->count(),
+            'finished' => $matches->where('status', 'finished')->count(),
+            'other' => $matches->whereNotIn('status', ['live', 'upcoming', 'finished'])->count(),
+        ];
     }
 }

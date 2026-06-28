@@ -314,6 +314,10 @@
         @apply rounded-md bg-red-500 px-2.5 py-1 text-xs font-bold text-white shadow-lg shadow-red-500/30;
     }
 
+    .live-pill.is-muted {
+        @apply bg-slate-500 shadow-slate-500/20;
+    }
+
     .score-row {
         @apply grid grid-cols-2 gap-3 px-5;
     }
@@ -469,6 +473,44 @@
 
     .module-table tbody tr {
         @apply transition odd:bg-white even:bg-slate-50/80 hover:bg-blue-50/60 dark:odd:bg-slate-900 dark:even:bg-slate-800/40 dark:hover:bg-blue-500/10;
+    }
+
+    .sports-table {
+        @apply min-w-[980px];
+    }
+
+    .sports-status {
+        @apply inline-flex h-7 items-center rounded-md px-2.5 text-xs font-bold uppercase tracking-normal;
+    }
+
+    .sports-status-live {
+        @apply bg-red-100 text-red-700 dark:bg-red-500/15 dark:text-red-200;
+    }
+
+    .sports-status-upcoming {
+        @apply bg-amber-100 text-amber-800 dark:bg-amber-400/15 dark:text-amber-200;
+    }
+
+    .sports-status-finished {
+        @apply bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-100;
+    }
+
+    .sports-status-abandoned,
+    .sports-status-no-result,
+    .sports-status-delayed {
+        @apply bg-blue-100 text-blue-800 dark:bg-blue-400/15 dark:text-blue-200;
+    }
+
+    .score-stack {
+        @apply mb-2 last:mb-0;
+    }
+
+    .score-stack strong {
+        @apply block text-xs font-semibold text-slate-500 dark:text-slate-400;
+    }
+
+    .score-stack span {
+        @apply block text-sm font-semibold text-slate-950 dark:text-white;
     }
 
     .status-pill {
