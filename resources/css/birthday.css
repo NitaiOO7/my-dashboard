@@ -1,0 +1,399 @@
+@import 'tailwindcss';
+@import 'sweetalert2/dist/sweetalert2.min.css';
+
+@source '../../resources/views/birthday/**/*.blade.php';
+@source '../../resources/views/layouts/birthday.blade.php';
+@source '../../resources/views/components/birthday/**/*.blade.php';
+@source '../../resources/js/birthday.js';
+
+@layer base {
+    :root {
+        --bg-cream: #fff9fb;
+        --bg-blush: #fdf2f8;
+        --bg-lavender: #f4ecff;
+        --text-main: #2d1436;
+        --text-muted: #6b4c73;
+        --rose-gold: #d4af7a;
+        --rose-pink: #ec4899;
+        --deep-purple: #4c1d95;
+        --glass-bg: rgba(255, 255, 255, 0.72);
+        --glass-border: rgba(212, 175, 122, 0.35);
+    }
+
+    body.theme-velvet-evening {
+        --bg-cream: #16091c;
+        --bg-blush: #261030;
+        --bg-lavender: #381542;
+        --text-main: #fdf4f8;
+        --text-muted: #dfc8e5;
+        --glass-bg: rgba(34, 15, 45, 0.74);
+        --glass-border: rgba(232, 180, 184, 0.3);
+    }
+
+    body.theme-blush-cream {
+        --bg-cream: #fffcf9;
+        --bg-blush: #fff1f5;
+        --bg-lavender: #fdf4ff;
+        --text-main: #3b1833;
+        --text-muted: #7a526e;
+        --glass-bg: rgba(255, 255, 255, 0.84);
+        --glass-border: rgba(236, 72, 153, 0.22);
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body.birthday-body {
+        font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+        color: var(--text-main);
+        background:
+            radial-gradient(circle at 12% 18%, rgba(236, 72, 153, 0.16), transparent 38%),
+            radial-gradient(circle at 86% 14%, rgba(168, 85, 247, 0.18), transparent 40%),
+            radial-gradient(circle at 50% 90%, rgba(212, 175, 122, 0.18), transparent 44%),
+            linear-gradient(155deg, var(--bg-cream) 0%, var(--bg-blush) 48%, var(--bg-lavender) 100%);
+        min-height: 100vh;
+        overflow-x: hidden;
+    }
+}
+
+.font-serif-display {
+    font-family: 'Playfair Display', Georgia, serif;
+}
+
+.font-script {
+    font-family: 'Dancing Script', cursive;
+}
+
+/* Preloader */
+.birthday-preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(150deg, #fff8fb 0%, #fce7f3 50%, #f3e8ff 100%);
+    color: #4c1d95;
+    transition: opacity 0.65s ease, visibility 0.65s ease;
+}
+
+body.theme-velvet-evening .birthday-preloader {
+    background: linear-gradient(150deg, #16091c 0%, #2b1038 55%, #1d0c28 100%);
+    color: #fce7f3;
+}
+
+.birthday-preloader.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.preloader-heart {
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, #ec4899, #a855f7);
+    color: #fff;
+    box-shadow: 0 18px 40px rgba(236, 72, 153, 0.35);
+    animation: heartPulse 1.3s ease-in-out infinite;
+}
+
+@keyframes heartPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.14); }
+}
+
+/* Glassmorphism surfaces */
+.romantic-glass {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow:
+        0 20px 55px rgba(76, 29, 149, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.romantic-card-hover {
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+.romantic-card-hover:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 28px 65px rgba(168, 85, 247, 0.18);
+    border-color: rgba(236, 72, 153, 0.45);
+}
+
+/* Glowing romantic gradient text */
+.romantic-gradient-text {
+    background: linear-gradient(120deg, #be185d 0%, #7e22ce 45%, #d4af7a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+body.theme-velvet-evening .romantic-gradient-text {
+    background: linear-gradient(120deg, #fbcfe8 0%, #e9d5ff 50%, #f3d5a5 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.glow-text {
+    text-shadow: 0 8px 34px rgba(236, 72, 153, 0.28);
+}
+
+/* Primary CTA buttons */
+.btn-romantic {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    padding: 0.95rem 1.9rem;
+    border-radius: 9999px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #fff;
+    background: linear-gradient(135deg, #ec4899 0%, #a855f7 65%, #d4af7a 100%);
+    box-shadow: 0 14px 36px rgba(236, 72, 153, 0.32);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+    cursor: pointer;
+}
+
+.btn-romantic:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 20px 44px rgba(168, 85, 247, 0.4);
+    filter: brightness(1.05);
+}
+
+.btn-romantic-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.9rem 1.7rem;
+    border-radius: 9999px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--text-main);
+    backdrop-filter: blur(14px);
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.btn-romantic-outline:hover {
+    transform: translateY(-2px);
+    border-color: rgba(236, 72, 153, 0.55);
+    box-shadow: 0 12px 28px rgba(236, 72, 153, 0.16);
+}
+
+/* Floating hearts & particles */
+.ambient-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.floating-heart-particle {
+    position: absolute;
+    bottom: -40px;
+    opacity: 0;
+    animation: floatUpHeart linear infinite;
+    filter: drop-shadow(0 4px 12px rgba(236, 72, 153, 0.3));
+}
+
+@keyframes floatUpHeart {
+    0% {
+        transform: translateY(0) translateX(0) scale(0.7) rotate(0deg);
+        opacity: 0;
+    }
+    12% {
+        opacity: 0.65;
+    }
+    85% {
+        opacity: 0.45;
+    }
+    100% {
+        transform: translateY(-110vh) translateX(var(--drift, 35px)) scale(1.15) rotate(18deg);
+        opacity: 0;
+    }
+}
+
+.sparkle-dot {
+    position: absolute;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(212, 175, 122, 0.4) 55%, transparent 100%);
+    animation: twinkleSparkle ease-in-out infinite;
+}
+
+@keyframes twinkleSparkle {
+    0%, 100% { opacity: 0.15; transform: scale(0.8); }
+    50% { opacity: 0.9; transform: scale(1.3); }
+}
+
+/* Polaroid / Apple glass portrait frame */
+.polaroid-frame {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 0.85rem 0.85rem 1.45rem;
+    border-radius: 1.5rem;
+    border: 1px solid rgba(212, 175, 122, 0.4);
+    box-shadow: 0 28px 70px rgba(76, 29, 149, 0.18);
+}
+
+body.theme-velvet-evening .polaroid-frame {
+    background: rgba(40, 18, 52, 0.92);
+}
+
+/* Interactive Gift Box */
+.gift-box-stage {
+    perspective: 1000px;
+}
+
+.gift-box-wrap {
+    position: relative;
+    width: 190px;
+    height: 180px;
+    margin: 0 auto;
+    cursor: pointer;
+    transition: transform 0.35s ease;
+}
+
+.gift-box-wrap:hover {
+    transform: translateY(-6px) scale(1.03);
+}
+
+.gift-lid {
+    position: relative;
+    z-index: 3;
+    width: 204px;
+    height: 46px;
+    margin-left: -7px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #f472b6, #a855f7);
+    box-shadow: 0 14px 28px rgba(168, 85, 247, 0.35);
+    transform-origin: left bottom;
+    transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gift-box-wrap.is-open .gift-lid {
+    transform: translateY(-38px) translateX(-14px) rotate(-26deg);
+}
+
+.gift-ribbon-bow {
+    position: absolute;
+    top: -26px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 4px;
+}
+
+.gift-ribbon-loop {
+    width: 34px;
+    height: 26px;
+    border: 5px solid #f3d5a5;
+    border-radius: 9999px 9999px 4px 9999px;
+    transform: rotate(-16deg);
+}
+
+.gift-ribbon-loop.right {
+    border-radius: 9999px 9999px 9999px 4px;
+    transform: rotate(16deg);
+}
+
+.gift-body {
+    position: relative;
+    z-index: 2;
+    width: 190px;
+    height: 132px;
+    margin-top: -4px;
+    border-radius: 0 0 20px 20px;
+    background: linear-gradient(160deg, #ec4899 0%, #7e22ce 100%);
+    box-shadow: 0 28px 55px rgba(76, 29, 149, 0.32);
+    overflow: hidden;
+}
+
+.gift-vertical-ribbon {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 28px;
+    transform: translateX(-50%);
+    background: linear-gradient(180deg, #f7e3c3, #d4af7a);
+}
+
+/* Custom Desktop Cursor */
+.romantic-cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 9999px;
+    border: 1.5px solid rgba(236, 72, 153, 0.55);
+    background: radial-gradient(circle, rgba(236, 72, 153, 0.12), transparent 70%);
+    pointer-events: none;
+    z-index: 9990;
+    transform: translate(-50%, -50%);
+    transition: width 0.2s ease, height 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+    opacity: 0;
+}
+
+.romantic-cursor-ring.is-visible {
+    opacity: 1;
+}
+
+.romantic-cursor-ring.is-hovering {
+    width: 48px;
+    height: 48px;
+    border-color: rgba(212, 175, 122, 0.9);
+}
+
+/* Masonry gallery */
+.masonry-grid {
+    column-count: 1;
+    column-gap: 1.5rem;
+}
+
+@media (min-width: 640px) {
+    .masonry-grid {
+        column-count: 2;
+    }
+}
+
+@media (min-width: 1024px) {
+    .masonry-grid {
+        column-count: 3;
+    }
+}
+
+.masonry-item {
+    break-inside: avoid;
+    margin-bottom: 1.5rem;
+}
+
+/* Typewriter cursor */
+.typing-caret {
+    display: inline-block;
+    width: 2px;
+    height: 1.1em;
+    background: #ec4899;
+    vertical-align: text-bottom;
+    margin-left: 2px;
+    animation: blinkCaret 0.85s step-end infinite;
+}
+
+@keyframes blinkCaret {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
