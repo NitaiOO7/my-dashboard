@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\AiAssistantController;
 use App\Http\Controllers\DashboardController;
 
 Route::middleware('guest')->group(function (): void {
@@ -20,6 +21,13 @@ Route::middleware('auth')->group(function (): void {
     Route::get('/reset-password', [AuthController::class, 'password'])->name('password.edit');
     Route::patch('/reset-password', [AuthController::class, 'updatePassword'])->name('password.update');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+    Route::prefix('assistant')->name('assistant.')->group(function (): void {
+        Route::get('/', [AiAssistantController::class, 'index'])->name('index');
+        Route::post('/new', [AiAssistantController::class, 'new'])->name('new');
+        Route::get('/conversations/{conversation}', [AiAssistantController::class, 'show'])->name('show');
+        Route::post('/message', [AiAssistantController::class, 'message'])->name('message');
+    });
 
     foreach (glob(base_path('Modules/*/routes/web.php')) as $moduleRoutes) {
         require $moduleRoutes;

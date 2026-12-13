@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Nitai Manna personal dashboard, portfolio, resume, productivity hub, and live cricket operating system.">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ $title ?? 'Nitai OS Dashboard' }}</title>
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700" rel="stylesheet">
@@ -38,6 +39,7 @@
                         ['Experience', route('modules.linkedin.index').'#experience', 'briefcase'],
                         ['Education', route('modules.resume.index').'#education', 'graduation-cap'],
                         ['Social Links', route('modules.linkedin.index').'#social-links', 'share-2'],
+                        ['AI Assistant', route('assistant.index'), 'bot'],
                         ['Live Cricket', route('modules.cricket.index'), 'radio'],
                         ['Analytics', route('modules.analytics.index'), 'chart-no-axes-combined'],
                         ['Settings', route('modules.settings.index'), 'settings'],

@@ -314,6 +314,10 @@
         @apply rounded-md bg-red-500 px-2.5 py-1 text-xs font-bold text-white shadow-lg shadow-red-500/30;
     }
 
+    .live-pill.is-muted {
+        @apply bg-slate-500 shadow-slate-500/20;
+    }
+
     .score-row {
         @apply grid grid-cols-2 gap-3 px-5;
     }
@@ -471,6 +475,44 @@
         @apply transition odd:bg-white even:bg-slate-50/80 hover:bg-blue-50/60 dark:odd:bg-slate-900 dark:even:bg-slate-800/40 dark:hover:bg-blue-500/10;
     }
 
+    .sports-table {
+        @apply min-w-[980px];
+    }
+
+    .sports-status {
+        @apply inline-flex h-7 items-center rounded-md px-2.5 text-xs font-bold uppercase tracking-normal;
+    }
+
+    .sports-status-live {
+        @apply bg-red-100 text-red-700 dark:bg-red-500/15 dark:text-red-200;
+    }
+
+    .sports-status-upcoming {
+        @apply bg-amber-100 text-amber-800 dark:bg-amber-400/15 dark:text-amber-200;
+    }
+
+    .sports-status-finished {
+        @apply bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-100;
+    }
+
+    .sports-status-abandoned,
+    .sports-status-no-result,
+    .sports-status-delayed {
+        @apply bg-blue-100 text-blue-800 dark:bg-blue-400/15 dark:text-blue-200;
+    }
+
+    .score-stack {
+        @apply mb-2 last:mb-0;
+    }
+
+    .score-stack strong {
+        @apply block text-xs font-semibold text-slate-500 dark:text-slate-400;
+    }
+
+    .score-stack span {
+        @apply block text-sm font-semibold text-slate-950 dark:text-white;
+    }
+
     .status-pill {
         @apply inline-flex h-7 items-center rounded-full px-3 text-xs font-bold;
     }
@@ -581,5 +623,305 @@
 
     .empty-state {
         @apply rounded-lg border border-dashed border-slate-300 bg-white p-6 text-sm font-medium text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400;
+    }
+
+    .assistant-page {
+        @apply space-y-4;
+    }
+
+    .assistant-select {
+        @apply h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700 shadow-sm outline-none transition focus:border-blue-300 focus:ring-2 focus:ring-blue-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:focus:border-blue-400/50 dark:focus:ring-blue-400/10;
+    }
+
+    .assistant-shell {
+        @apply grid min-h-[calc(100vh-150px)] gap-4 lg:grid-cols-[320px_1fr];
+    }
+
+    .assistant-history-panel {
+        @apply fixed inset-y-0 left-0 z-50 w-[300px] -translate-x-full border-r border-slate-200 bg-white p-5 shadow-2xl transition-transform duration-300 dark:border-slate-700 dark:bg-slate-900 lg:static lg:z-0 lg:w-[320px] lg:translate-x-0 lg:border lg:rounded-lg lg:shadow-none space-y-4;
+    }
+
+    .assistant-history-panel.open {
+        @apply translate-x-0;
+    }
+
+    .assistant-history-scrim {
+        @apply fixed inset-0 z-40 bg-slate-950/40 backdrop-blur-sm lg:hidden;
+    }
+
+    .assistant-history-close {
+        @apply flex size-9 items-center justify-center rounded-lg border border-slate-200 text-slate-500 hover:border-red-200 hover:bg-red-50 hover:text-red-600 dark:border-slate-700 dark:text-slate-300 dark:hover:border-red-400/40 dark:hover:bg-red-500/10;
+    }
+
+    .assistant-chat {
+        @apply rounded-lg border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900;
+    }
+
+    .assistant-history-head {
+        @apply flex items-start justify-between gap-3;
+    }
+
+    .assistant-history-head h1 {
+        @apply mt-1 text-2xl font-semibold text-slate-950 dark:text-white;
+    }
+
+    .assistant-refresh {
+        @apply flex size-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 text-slate-500 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 dark:border-slate-700 dark:text-slate-300 dark:hover:border-blue-400/40 dark:hover:bg-blue-500/10 dark:hover:text-blue-200;
+    }
+
+    .assistant-refresh svg {
+        @apply size-4;
+    }
+
+    .assistant-history-copy {
+        @apply text-sm leading-6 text-slate-500 dark:text-slate-400;
+    }
+
+    .assistant-new-chat {
+        @apply flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 text-sm font-bold text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-700;
+    }
+
+    .assistant-new-chat svg {
+        @apply size-4;
+    }
+
+    .assistant-history-title {
+        @apply pt-4 text-xs font-bold uppercase tracking-normal text-slate-500 dark:text-slate-400;
+    }
+
+    .assistant-conversation-list {
+        @apply max-h-[calc(100vh-390px)] space-y-2 overflow-y-auto pr-1;
+    }
+
+    .assistant-conversation {
+        @apply block w-full rounded-lg border border-slate-200 bg-slate-50 p-3 text-left transition hover:border-blue-200 hover:bg-blue-50 dark:border-slate-700 dark:bg-slate-800 dark:hover:border-blue-400/40 dark:hover:bg-blue-500/10;
+    }
+
+    .assistant-conversation.active {
+        @apply border-blue-300 bg-blue-50 ring-2 ring-blue-100 dark:border-blue-400/50 dark:bg-blue-500/15 dark:ring-blue-400/10;
+    }
+
+    .assistant-conversation strong {
+        @apply block truncate text-sm font-bold text-slate-800 dark:text-slate-100;
+    }
+
+    .assistant-conversation span,
+    .assistant-no-history {
+        @apply mt-1 block text-xs text-slate-500 dark:text-slate-400;
+    }
+
+    .assistant-chat {
+        @apply flex min-h-[640px] flex-col overflow-hidden;
+    }
+
+    .assistant-chat-head {
+        @apply flex flex-col gap-4 border-b border-slate-200 p-5 dark:border-slate-700 md:flex-row md:items-center md:justify-between;
+    }
+
+    .assistant-chat-title {
+        @apply flex items-center gap-3;
+    }
+
+    .assistant-chat-icon {
+        @apply flex size-11 items-center justify-center rounded-lg bg-blue-600 text-white shadow-lg shadow-blue-600/20;
+    }
+
+    .assistant-chat-icon svg {
+        @apply size-5;
+    }
+
+    .assistant-chat-title h2 {
+        @apply text-lg font-semibold text-slate-950 dark:text-white;
+    }
+
+    .assistant-chat-title span {
+        @apply text-sm font-semibold text-emerald-600 dark:text-emerald-300;
+    }
+
+    .assistant-chat-controls {
+        @apply flex flex-wrap gap-2;
+    }
+
+    .assistant-messages {
+        @apply flex-1 space-y-4 overflow-y-auto p-4;
+    }
+
+    .assistant-empty {
+        @apply flex h-full min-h-[420px] flex-col items-center justify-center text-center;
+    }
+
+    .assistant-empty svg {
+        @apply mb-4 size-10 text-blue-600 dark:text-blue-300;
+    }
+
+    .assistant-empty h2 {
+        @apply max-w-xl text-xl font-semibold text-slate-950 dark:text-white;
+    }
+
+    .assistant-empty p {
+        @apply mt-2 max-w-xl text-sm text-slate-500 dark:text-slate-400;
+    }
+
+    .assistant-message {
+        @apply flex items-start gap-3;
+    }
+
+    .assistant-message.user {
+        @apply flex-row-reverse;
+    }
+
+    .assistant-avatar {
+        @apply flex size-9 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300;
+    }
+
+    .assistant-avatar svg {
+        @apply size-4;
+    }
+
+    .assistant-message.assistant .assistant-avatar {
+        @apply bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-200;
+    }
+
+    .assistant-bubble {
+        @apply max-w-[min(760px,calc(100%-52px))] rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm leading-6 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200;
+    }
+
+    .assistant-message.user .assistant-bubble {
+        @apply border-blue-200 bg-blue-50 text-slate-900 dark:border-blue-400/30 dark:bg-blue-500/15 dark:text-blue-50;
+    }
+
+    .assistant-bubble p {
+        @apply whitespace-pre-wrap;
+    }
+
+    .assistant-meta {
+        @apply mb-2 flex flex-wrap items-center gap-2;
+    }
+
+    .assistant-meta strong {
+        @apply text-xs font-bold uppercase text-slate-900 dark:text-white;
+    }
+
+    .assistant-meta span {
+        @apply rounded-md bg-white px-2 py-0.5 text-xs font-semibold text-slate-500 dark:bg-slate-900 dark:text-slate-400;
+    }
+
+    .assistant-context {
+        @apply mt-3 flex flex-wrap items-center gap-2 border-t border-slate-200 pt-3 dark:border-slate-700;
+    }
+
+    .assistant-context span {
+        @apply text-xs font-bold uppercase text-slate-500 dark:text-slate-400;
+    }
+
+    .assistant-context code {
+        @apply rounded-md bg-white px-2 py-1 text-xs text-blue-700 dark:bg-slate-900 dark:text-blue-200;
+    }
+
+    .assistant-composer {
+        @apply flex gap-3 border-t border-slate-200 p-4 dark:border-slate-700;
+    }
+
+    .assistant-composer textarea {
+        @apply min-h-24 flex-1 resize-y rounded-lg border border-slate-200 bg-white p-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-300 focus:ring-2 focus:ring-blue-100 dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:focus:border-blue-400/50 dark:focus:ring-blue-400/10;
+    }
+
+    .assistant-send {
+        @apply flex size-14 shrink-0 items-center justify-center rounded-lg bg-blue-600 text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:shadow-none dark:disabled:bg-slate-700;
+    }
+
+    .assistant-send svg {
+        @apply size-5;
+    }
+
+    .assistant-error {
+        @apply px-4 pb-4 text-sm font-semibold text-red-600 dark:text-red-300;
+    }
+
+    /* Markdown Styling in Assistant Message Bubbles */
+    .assistant-message-content h1,
+    .assistant-message-content h2,
+    .assistant-message-content h3 {
+        @apply mt-4 mb-2 font-bold text-slate-950 dark:text-white first:mt-0;
+    }
+    .assistant-message-content h1 { @apply text-base; }
+    .assistant-message-content h2 { @apply text-sm; }
+    .assistant-message-content h3 { @apply text-xs; }
+
+    .assistant-message-content p {
+        @apply mb-2.5 last:mb-0 leading-6 text-sm text-slate-800 dark:text-slate-200;
+    }
+
+    .assistant-message-content ul,
+    .assistant-message-content ol {
+        @apply mb-3.5 pl-5 last:mb-0;
+    }
+    .assistant-message-content ul { @apply list-disc; }
+    .assistant-message-content ol { @apply list-decimal; }
+
+    .assistant-message-content li {
+        @apply mb-1 text-sm text-slate-800 dark:text-slate-200;
+    }
+
+    .assistant-message-content strong {
+        @apply font-semibold text-slate-950 dark:text-white;
+    }
+
+    .assistant-message-content a {
+        @apply text-blue-600 dark:text-blue-400 underline hover:text-blue-800 dark:hover:text-blue-300;
+    }
+
+    .assistant-message-content pre {
+        @apply my-3.5 overflow-x-auto rounded-lg bg-slate-900 p-4 border border-slate-800 dark:bg-slate-950 dark:border-slate-800/80;
+    }
+
+    .assistant-message-content code {
+        @apply font-mono text-xs rounded bg-slate-100 px-1.5 py-0.5 text-slate-800 dark:bg-slate-900/60 dark:text-slate-200;
+    }
+
+    .assistant-message-content pre code {
+        @apply p-0 bg-transparent text-slate-100 block whitespace-pre overflow-x-auto;
+    }
+
+    .assistant-message-content blockquote {
+        @apply pl-4 border-l-4 border-slate-300 text-slate-600 dark:border-slate-700 dark:text-slate-400 italic my-3;
+    }
+
+    .assistant-message-content table {
+        @apply min-w-full border-collapse text-left text-xs my-4 border border-slate-200 dark:border-slate-800;
+    }
+    .assistant-message-content th,
+    .assistant-message-content td {
+        @apply border border-slate-200 p-2 dark:border-slate-800;
+    }
+    .assistant-message-content th {
+        @apply bg-slate-100 font-semibold dark:bg-slate-900;
+    }
+
+    /* Custom Scrollbar for Sleek Interface */
+    .assistant-conversation-list::-webkit-scrollbar,
+    .assistant-messages::-webkit-scrollbar {
+        @apply w-1.5;
+    }
+    .assistant-conversation-list::-webkit-scrollbar-track,
+    .assistant-messages::-webkit-scrollbar-track {
+        @apply bg-transparent;
+    }
+    .assistant-conversation-list::-webkit-scrollbar-thumb,
+    .assistant-messages::-webkit-scrollbar-thumb {
+        @apply rounded bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700;
+    }
+
+    /* Message Actions Bar (Copy/Edit) */
+    .message-actions {
+        @apply mt-2.5 flex items-center justify-end gap-3 border-t border-slate-200/40 pt-2 dark:border-slate-700/40;
+    }
+
+    .message-action-btn {
+        @apply inline-flex items-center gap-1 cursor-pointer text-[11px] font-semibold text-slate-400 hover:text-blue-600 transition dark:text-slate-500 dark:hover:text-blue-400 bg-transparent border-none p-0 outline-none;
+    }
+
+    .message-action-btn svg {
+        @apply size-3.5;
     }
 }
